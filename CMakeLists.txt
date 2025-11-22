@@ -18,7 +18,18 @@ endif()
 
 add_definitions(-DVERSION_PROJECT=${GIT_COMMIT_COUNT})
 
-add_executable(lab3 main.cpp)
+add_executable(lab3 
+    main.cpp
+    SimpleVector.h
+    SinglyLinkedList.h
+    DoublyLinkedList.h)
+
+set_source_files_properties(
+    SimpleVector.h
+    SinglyLinkedList.h
+    DoublyLinkedList.h
+    PROPERTIES HEADER_FILE_ONLY TRUE
+)
 
 target_include_directories(lab3 PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
